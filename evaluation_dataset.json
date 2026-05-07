@@ -1,0 +1,27 @@
+[
+    {
+        "query": "What are the core features of Agno Agent OS?",
+        "expected_agent": "GeneralAgent",
+        "expected_category": "WEB_SEARCH"
+    },
+    {
+        "query": "Calculate the square root of 144 and multiply it by 5.",
+        "expected_agent": "GeneralAgent",
+        "expected_category": "MATH"
+    },
+    {
+        "query": "According to the provided sample document, what is the secret code?",
+        "expected_agent": "RetrieverAgent",
+        "expected_category": "RAG"
+    },
+    {
+        "query": "Hello! How are you today?",
+        "expected_agent": "GeneralAgent",
+        "expected_category": "GENERAL"
+    },
+    {
+        "query": "What is Python?",
+        "expected_agent": "GeneralAgent",
+        "expected_category": "WEB_SEARCH"
+    }
+]
