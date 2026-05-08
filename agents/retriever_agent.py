@@ -1,16 +1,17 @@
 from agno.agent import Agent
-from agno.tools import Tool
+from agno.tools import Toolkit
 from agno.models.openai import OpenAIChat
 from rag.duckdb_store import DuckDBStore
 from rag.embedder import Embedder
 import config
 import json
 
-class RAGSearchTool(Tool):
-    def __init__(self):
+class RAGSearchTool(Toolkit):
+    def __init__(self, **kwargs):
         super().__init__(name="RAGSearch")
         self.store = DuckDBStore()
         self.embedder = Embedder()
+        # Toolkit uses tools list or register
         self.register(self.search_documents)
         
     def search_documents(self, query: str) -> str:
@@ -42,7 +43,6 @@ def get_retriever_agent() -> Agent:
             "Synthesize the retrieved context to provide a clear and accurate answer.",
             "If the information is not in the documents, state that clearly."
         ],
-        show_tool_calls=True,
         markdown=True
     )
     return agent

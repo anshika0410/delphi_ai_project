@@ -1,8 +1,8 @@
 import math
-from agno.tools import Tool
+from agno.tools import Toolkit
 
-class Calculator(Tool):
-    def __init__(self):
+class Calculator(Toolkit):
+    def __init__(self, **kwargs):
         super().__init__(name="Calculator")
         self.register(self.calculate)
 

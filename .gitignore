@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+rag_storage.duckdb
+logs/
+test_models.py

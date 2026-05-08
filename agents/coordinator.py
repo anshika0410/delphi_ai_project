@@ -6,9 +6,7 @@ from agents.retriever_agent import get_retriever_agent
 from agents.general_agent import get_general_agent
 import config
 
-class QueryClassification(BaseModel):
-    category: str = Field(..., description="The category of the query. Must be one of: 'RAG', 'MATH', 'WEB_SEARCH', 'GENERAL'.")
-    reasoning: str = Field(..., description="Brief reasoning for the classification.")
+
 
 class Coordinator:
     """Coordinates and routes queries to the appropriate specialized agent."""
@@ -28,9 +26,9 @@ class Coordinator:
                 "- 'RAG': If the query asks about local documents, a specific text, or requires internal knowledge base lookup.",
                 "- 'MATH': If the query is a mathematical calculation or equation.",
                 "- 'WEB_SEARCH': If the query requires finding up-to-date information on the internet.",
-                "- 'GENERAL': If it is a simple conversational query or general knowledge that doesn't fit the above."
-            ],
-            response_model=QueryClassification
+                "- 'GENERAL': If it is a simple conversational query or general knowledge that doesn't fit the above.",
+                "Return ONLY the category name as a single word (e.g., RAG, MATH, WEB_SEARCH, GENERAL). Do not return JSON or any other text."
+            ]
         )
         
         self.retriever = get_retriever_agent()
@@ -41,19 +39,19 @@ class Coordinator:
         
         # 1. Classify the query
         classification_response = self.classifier_agent.run(query)
-        # Handle cases where the response might not be parsed correctly into the Pydantic model directly
-        if hasattr(classification_response, 'content') and isinstance(classification_response.content, QueryClassification):
-            category = classification_response.content.category
-            reasoning = classification_response.content.reasoning
+        # Handle raw text response directly
+        content_str = str(getattr(classification_response, 'content', 'GENERAL')).strip().upper()
+        
+        if "RAG" in content_str or "DOCUMENT" in content_str:
+            category = "RAG"
+        elif "MATH" in content_str:
+            category = "MATH"
+        elif "WEB_SEARCH" in content_str:
+            category = "WEB_SEARCH"
         else:
-            # Fallback parsing if needed, though response_model should enforce it
-            try:
-                data = json.loads(classification_response.content)
-                category = data.get("category", "GENERAL")
-                reasoning = data.get("reasoning", "Fallback parsing")
-            except:
-                category = "GENERAL"
-                reasoning = "Failed to parse classification."
+            category = "GENERAL"
+            
+        reasoning = "Category assigned via direct text classification"
 
         # 2. Route the query
         if category == "RAG":

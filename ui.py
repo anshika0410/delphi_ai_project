@@ -36,7 +36,7 @@ class UI:
         """Attempts to extract and print retrieved chunks if RAG was used."""
         # Agno stores tool calls in the run response. We can extract the RAGSearchTool outputs.
         found_context = False
-        if hasattr(agent_run_response, "messages"):
+        if hasattr(agent_run_response, "messages") and agent_run_response.messages is not None:
             for msg in agent_run_response.messages:
                 if msg.role == "tool" and hasattr(msg, "tool_name") and msg.tool_name == "RAGSearch":
                     found_context = True
@@ -58,6 +58,8 @@ class UI:
         
     @staticmethod
     def print_final_answer(answer: str):
+        if answer is None:
+            answer = "Error: The model returned an empty response. Please check your API key or model endpoint."
         console.print(Panel(
             Markdown(answer),
             title="[bold green]Final Answer[/bold green]",

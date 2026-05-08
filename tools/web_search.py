@@ -1,8 +1,8 @@
-from agno.tools import Tool
+from agno.tools import Toolkit
 import json
 
-class MockWebSearch(Tool):
-    def __init__(self):
+class MockWebSearch(Toolkit):
+    def __init__(self, **kwargs):
         super().__init__(name="MockWebSearch")
         self.register(self.search)
         

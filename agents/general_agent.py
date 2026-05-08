@@ -22,7 +22,6 @@ def get_general_agent() -> Agent:
             "Use the MockWebSearch tool to find information from the web.",
             "Provide clear, concise, and helpful answers."
         ],
-        show_tool_calls=True,
         markdown=True
     )
     return agent
