@@ -21,14 +21,7 @@ class Coordinator:
             name="ClassifierAgent",
             model=self.model,
             description="You are a routing agent. Your job is to classify user queries to determine the best agent to handle them.",
-            instructions=[
-                "Classify the query into one of the following categories:",
-                "- 'RAG': If the query asks about local documents, a specific text, or requires internal knowledge base lookup.",
-                "- 'MATH': If the query is a mathematical calculation or equation.",
-                "- 'WEB_SEARCH': If the query requires finding up-to-date information on the internet.",
-                "- 'GENERAL': If it is a simple conversational query or general knowledge that doesn't fit the above.",
-                "Return ONLY the category name as a single word (e.g., RAG, MATH, WEB_SEARCH, GENERAL). Do not return JSON or any other text."
-            ]
+            instructions="Classify the query into one of the following categories:\n- 'RAG': If the query asks about local documents, a specific text, or requires internal knowledge base lookup.\n- 'MATH': If the query is a mathematical calculation or equation.\n- 'WEB_SEARCH': If the query requires finding up-to-date information on the internet.\n- 'GENERAL': If it is a simple conversational query or general knowledge that doesn't fit the above.\nReturn ONLY the category name as a single word (e.g., RAG, MATH, WEB_SEARCH, GENERAL). Do not return JSON or any other text."
         )
         
         self.retriever = get_retriever_agent()

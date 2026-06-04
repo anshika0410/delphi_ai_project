@@ -17,11 +17,7 @@ def get_general_agent() -> Agent:
         model=model,
         tools=[Calculator(), MockWebSearch()],
         description="You are a general-purpose AI assistant. You can use the Calculator and WebSearch tools to help answer questions.",
-        instructions=[
-            "Use the Calculator tool for any math-related queries.",
-            "Use the MockWebSearch tool to find information from the web.",
-            "Provide clear, concise, and helpful answers."
-        ],
+        instructions="Use the Calculator tool for any math-related queries.\nUse the MockWebSearch tool to find information from the web.\nProvide clear, concise, and helpful answers.",
         markdown=True
     )
     return agent

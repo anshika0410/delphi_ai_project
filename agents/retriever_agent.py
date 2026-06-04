@@ -38,11 +38,7 @@ def get_retriever_agent() -> Agent:
         model=model,
         tools=[RAGSearchTool()],
         description="You are a research assistant. Use the RAGSearch tool to find relevant information from documents to answer user queries.",
-        instructions=[
-            "When asked a question about the documents, always use the RAGSearch tool to find relevant context.",
-            "Synthesize the retrieved context to provide a clear and accurate answer.",
-            "If the information is not in the documents, state that clearly."
-        ],
+        instructions="When asked a question about the documents, always use the RAGSearch tool to find relevant context.\nSynthesize the retrieved context to provide a clear and accurate answer.\nIf the information is not in the documents, state that clearly.",
         markdown=True
     )
     return agent
